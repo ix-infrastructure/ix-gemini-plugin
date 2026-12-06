@@ -141,9 +141,9 @@ Every session carries, before the user asks anything:
 
 - [`GEMINI.md`](./GEMINI.md), the extension's context file: the `ix-memory` tool table and four rules. CI fails if it is over 2,500 bytes.
 - The name and description of each skill and agent.
-- The MCP tool catalog of `ix mcp --tools=all`, which the Ix CLI provides and this repo does not measure.
+- The MCP tool catalog of `ix mcp --tools=all`: the name, description and input schema of each tool. The Ix CLI provides it, so its size depends on the installed Ix: 12,167 bytes (25 tools) from ix 0.12.0, the version CI pins, and 13,803 bytes (26 tools) from ix 0.14.0; Ix Pro adds its tools to it. CI fails if it is over 16,000 bytes.
 
-CI also fails if the first two together are over 5,000 bytes. They came to 3,988 bytes (2,056 for `GEMINI.md`) when these ceilings were set; `python3 hooks/tests/test_context_size.py --report` prints the current sizes. There is no SessionStart message.
+CI also fails if the first two together are over 5,000 bytes. They came to 3,988 bytes (2,056 for `GEMINI.md`) when these ceilings were set; `python3 hooks/tests/test_context_size.py --report` prints the current sizes, and the catalog's when `ix` is on PATH (the test only lists the tools, with no backend). There is no SessionStart message.
 
 ## Contributing
 

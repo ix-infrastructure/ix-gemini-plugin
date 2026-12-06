@@ -177,6 +177,12 @@ jobs:
           ix --version
           IX_EXPECTED_VERSION="$IX_VERSION" python -m unittest discover -s hooks/real_ix_tests -p 'test_*.py' -v
 
+      # hook-tests has no ix on PATH, so the MCP tool catalog ceiling in
+      # test_context_size.py skips there. Here it runs against the pinned ix,
+      # and IX_CONTEXT_REQUIRE_IX makes a missing ix fail instead of skip.
+      - name: MCP tool catalog within its ceiling
+        run: IX_CONTEXT_REQUIRE_IX=1 python -m unittest discover -s hooks/tests -p 'test_context_size.py' -v
+
   # ── Aggregate gate ───────────────────────────────────────────────────────
   # One stable required-status-check context. Fails if any needed job failed OR
   # was skipped/cancelled, so the job graph can be reshaped without orphaning
